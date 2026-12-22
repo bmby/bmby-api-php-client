@@ -102,7 +102,10 @@ class BmbyhoodClient
         }
     }
 
-    public function __construct(array $config = [], $apiEndpoint = '', $authEndpoint = '')
+    /**
+     * @param float $timeout seconds one HTTP call may take, 0 = no limit
+     */
+    public function __construct(array $config = [], $apiEndpoint = '', $authEndpoint = '', $timeout = 0)
     {
         $this->config = array_merge(
             [
@@ -120,13 +123,15 @@ class BmbyhoodClient
         $this->apiHttp = new GuzzleHttp\Client([
             'base_uri' => $apiEndpoint,
             'verify' => false,
-            'http_errors' => false
+            'http_errors' => false,
+            'timeout' => $timeout
         ]);
 
         $this->authHttp = new GuzzleHttp\Client([
             'base_uri' => $authEndpoint,
             'verify' => false,
-            'http_errors' => false
+            'http_errors' => false,
+            'timeout' => $timeout
         ]);
     }
 
